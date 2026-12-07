@@ -1,0 +1,35 @@
+{
+  "selected_model": "Polynomial Regression (Degree 2)",
+  "results": [
+    {
+      "model": "Polynomial Regression (Degree 2)",
+      "MAE": 0.22775952639830827,
+      "RMSE": 0.2852654915360474,
+      "R2": 0.9996905196548477
+    },
+    {
+      "model": "Linear Regression",
+      "MAE": 3.079345229666689,
+      "RMSE": 3.7683850833446666,
+      "R2": 0.9459936100591212
+    },
+    {
+      "model": "Ridge Regression",
+      "MAE": 0.5504129694842376,
+      "RMSE": 0.6359963365670455,
+      "R2": 0.9984616901394474
+    },
+    {
+      "model": "Random Forest",
+      "MAE": 1.2760922000000012,
+      "RMSE": 1.491210740058686,
+      "R2": 0.9915430718354028
+    },
+    {
+      "model": "Gradient Boosting",
+      "MAE": 0.9609428289636325,
+      "RMSE": 1.0935833994012312,
+      "R2": 0.9954518119393584
+    }
+  ]
+}
