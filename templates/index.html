@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GradePilot | Student Marks Predictor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="glow glow-a"></div><div class="glow glow-b"></div>
+  <main class="container">
+    <header class="topbar">
+      <a class="logo" href="#"><span class="logo-icon">G</span> GRADE<span>PILOT</span></a>
+      <div class="status-chip"><i></i> STUDY PERFORMANCE ANALYTICS</div>
+    </header>
+
+    <section class="intro">
+      <div class="kicker"><span></span> SMART MARKS ESTIMATOR</div>
+      <h1>Your effort.<br><em>Your projected result.</em></h1>
+      <p>Estimate your academic marks using the number of courses and your daily study time.</p>
+    </section>
+
+    <section class="layout">
+      <div class="input-card">
+        <div class="card-head">
+          <div><div class="overline">01 / YOUR INPUTS</div><h2>Study profile</h2></div>
+          <div class="head-icon">✎</div>
+        </div>
+        <form id="predict-form">
+          <div class="field">
+            <label for="number_courses">NUMBER OF COURSES</label>
+            <div class="input-box"><input id="number_courses" type="number" min="1" max="30" step="1" placeholder="e.g. 4" required><span>COURSES</span></div>
+            <small>How many courses are you studying?</small>
+          </div>
+          <div class="field">
+            <label for="time_study">TIME STUDY</label>
+            <div class="input-box"><input id="time_study" type="number" min="0.1" max="24" step="0.1" placeholder="e.g. 3.5" required><span>HOURS</span></div>
+            <small>Enter your study time in hours per day, matching your training data.</small>
+          </div>
+          <button id="predict-btn" type="submit"><span>Predict my marks</span><b>↗</b></button>
+          <div id="error" role="alert"></div>
+        </form>
+      </div>
+
+      <aside class="result-card">
+        <div class="result-head"><span class="overline">02 / PREDICTION</span><span class="star">✳</span></div>
+        <div id="empty-result" class="empty-result">
+          <div class="score-ring">M</div>
+          <h2>Your result<br>starts here.</h2>
+          <p>Submit your study profile to see your estimated marks.</p>
+        </div>
+        <div id="result" class="result hidden">
+          <div class="overline">ESTIMATED MARKS</div>
+          <div class="score" id="score">—</div>
+          <div class="score-line"><span></span></div>
+          <p>Predicted by your trained machine-learning model.</p>
+          <div class="result-note"><span>✓</span> Prediction completed</div>
+        </div>
+        <div class="card-foot"><i class="pulse"></i><span id="api-status">Connecting to prediction API…</span></div>
+      </aside>
+    </section>
+    <footer><span>GRADE PILOT · STUDENT PERFORMANCE</span><span>FLASK API + MACHINE LEARNING</span></footer>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
