@@ -199,22 +199,6 @@ curl -X POST http://127.0.0.1:5000/api/predict \
 | `503` | Model not available |
 | `500` | Unexpected prediction error (see server logs) |
 
-## ⚠️ Limitations
-
-- **Narrow training range.** The model has only seen 3–8 courses and 0.1–8 study hours. The API accepts larger values, but predictions outside the training range are extrapolations, and a quadratic model can extrapolate poorly.
-- **Two features only.** Real academic performance depends on many more variables.
-- **Small dataset.** 100 rows, nearly noise-free; metrics will not transfer to real-world data.
-- **Pickle security.** Only load `joblib`/pickle files you trust.
-- **Serving.** `python app.py` uses Flask's development server. For production, use a WSGI server (Gunicorn, Waitress) behind HTTPS.
-
-## 🗺️ Roadmap
-
-- [ ] Pin `scikit-learn` to the version used for the committed model
-- [ ] Add UI screenshots to this README
-- [ ] Warn in the UI/API when inputs fall outside the training range
-- [ ] Add unit tests for validation and the training pipeline
-- [ ] Add cross-validation to `train_model.py` and select models on CV rather than a single split
-- [ ] Containerize with Docker and deploy
 
 ## 🛠️ Tech Stack
 
